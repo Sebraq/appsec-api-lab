@@ -1,0 +1,13 @@
+rules:
+  - id: appsec-lab.login-without-rate-limit
+    languages: [python]
+    severity: WARNING
+    message: >-
+      El endpoint de login no tiene límite de intentos. Es el riesgo residual T6
+      (fuerza bruta) documentado en docs/fase1-caracterizacion.md. Aviso, no bloquea.
+    metadata:
+      threat: "T6"
+    pattern: |
+      @app.post("/auth/login")
+      def $F(...):
+          ...

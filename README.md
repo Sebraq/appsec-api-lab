@@ -84,3 +84,11 @@ cd .. && ./scripts/run_zap_baseline.sh && ./scripts/run_zap_api_passive.sh  # re
 python scripts/function_diff.py get_note search_notes admin_list_users
 ```
 Análisis en `docs/fase4-remediacion.md`; evidencias en `reports/remediation/`.
+
+## Fase 5: CI/CD
+Workflows en `.github/workflows/` (`ci.yml` con 3 puertas de bloqueo y `dast.yml` manual). Política en `scripts/policy_check.py` y umbrales en `policy/gates.json`.
+```bash
+python3 scripts/policy_check.py      # política local
+git switch -c demo/bloqueo && ./scripts/demo_break.sh   # demostración del bloqueo (solo en rama de demo)
+```
+Análisis y guía de capturas en `docs/fase5-cicd.md`.

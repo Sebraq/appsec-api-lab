@@ -1,0 +1,95 @@
+name: security-gates
+
+# Puertas de seguridad. BLOQUEAN el avance: tests, sast-sca y policy (job release-gate no corre si alguna falla).
+# AVISAN sin bloquear: severidad WARNING de Semgrep y la regla W1 de policy_check.py.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: "BLOQUEO 1 - Pruebas de seguridad"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias con verificación de hashes
+        run: pip install --require-hashes -r secure/requirements-dev.lock
+      - name: Pruebas de controles y regresión
+        working-directory: secure
+        run: |
+          mkdir -p ../reports/ci
+          export APP_SECRET_KEY="$(openssl rand -hex 32)"
+          python -m pytest -v --junitxml=../reports/ci/pytest-junit.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: pytest-results
+          path: reports/ci/
+
+  sast-sca:
+    name: "BLOQUEO 2 - Semgrep, pip-audit y SBOM"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Instalar herramientas con verificación de hashes
+        run: pip install --require-hashes -r requirements-tools.lock
+      - name: Pruebas de las reglas propias de Semgrep
+        run: semgrep --test --metrics=off --disable-version-check --config semgrep/rules semgrep/tests
+      - name: Semgrep sobre secure/app
+        run: |
+          mkdir -p reports/ci
+          semgrep scan --metrics=off --disable-version-check --config semgrep/rules --json -o reports/ci/semgrep-secure.json secure/app
+      - name: pip-audit sobre el lock de producción
+        run: pip-audit -r secure/requirements.lock --disable-pip --no-deps -f json -o reports/ci/pip-audit.json || true
+      - name: SBOM CycloneDX
+        run: |
+          python -m venv /tmp/runtime-venv
+          /tmp/runtime-venv/bin/pip install -q --require-hashes -r secure/requirements.lock
+          cyclonedx-py environment /tmp/runtime-venv --mc-type application --of JSON --sv 1.6 -o reports/ci/sbom-secure.cdx.json
+          python scripts/validate_sbom.py reports/ci/sbom-secure.cdx.json
+      - name: Puerta Semgrep (ERROR bloquea, WARNING avisa)
+        run: python scripts/ci_gates.py semgrep reports/ci/semgrep-secure.json
+      - name: Puerta pip-audit (cualquier vulnerabilidad conocida bloquea)
+        run: python scripts/ci_gates.py pip-audit reports/ci/pip-audit.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sast-sca-results
+          path: reports/ci/
+
+  policy:
+    name: "BLOQUEO 3 - Política de configuración y dependencias"
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Evaluar política (P1 a P4 bloquean, W1 avisa)
+        run: python3 scripts/policy_check.py
+
+  release-gate:
+    name: "Puerta de liberación"
+    needs: [tests, sast-sca, policy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Todas las puertas de bloqueo aprobadas
+        run: echo "Las 3 puertas de bloqueo pasaron; el cambio puede avanzar."

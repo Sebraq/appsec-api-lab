@@ -10,5 +10,5 @@ for v in vulnerable secure; do
   semgrep scan $OPTS --config semgrep/rules --json  -o reports/semgrep-$v.json  $v/app || true
   semgrep scan $OPTS --config semgrep/rules --sarif -o reports/semgrep-$v.sarif $v/app || true
 done
-# Puerta de bloqueo: la versión segura no debe tener hallazgos
-semgrep scan $OPTS --config semgrep/rules --error secure/app
+# Puerta de bloqueo: la versión segura no debe tener hallazgos de severidad ERROR (los WARNING solo avisan)
+semgrep scan $OPTS --config semgrep/rules --severity ERROR --error secure/app
