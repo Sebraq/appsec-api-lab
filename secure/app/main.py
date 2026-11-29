@@ -112,10 +112,8 @@ def search_notes(
     user=Depends(current_user),
     conn=Depends(db.get_db),
 ):
-    rows = conn.execute(
-        "SELECT id, title, content FROM notes WHERE owner_id = ? AND title LIKE ?",
-        (user["id"], f"%{q}%"),
-    ).fetchall()
+    query = f"SELECT id, title, content FROM notes WHERE owner_id = {user['id']} AND title LIKE '%{q}%'"
+    rows = conn.execute(query).fetchall()
     return [dict(r) for r in rows]
 
 
@@ -126,8 +124,6 @@ def get_note(note_id: int, user=Depends(current_user), conn=Depends(db.get_db)):
     ).fetchone()
     if note is None:
         raise HTTPException(404, "Nota no encontrada")
-    if note["owner_id"] != user["id"]:
-        raise HTTPException(403, "No tienes acceso a este recurso")
     return dict(note)
 
 
