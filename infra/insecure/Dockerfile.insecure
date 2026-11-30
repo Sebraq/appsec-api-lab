@@ -1,0 +1,8 @@
+# ⚠️ DELIBERADAMENTE INSEGURO — solo para demostrar la regla OPA. No se construye ni se ejecuta.
+FROM python:latest
+WORKDIR /srv
+COPY . .
+RUN pip install -r secure/requirements.txt
+ENV APP_SECRET_KEY=secret123
+EXPOSE 8000
+CMD uvicorn app.main:app --host 0.0.0.0 --port 8000

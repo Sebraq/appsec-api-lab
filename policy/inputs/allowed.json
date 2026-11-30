@@ -1,0 +1,16 @@
+{
+  "base_image": "python",
+  "base_tag": "3.12-slim-bookworm",
+  "base_digest": "",
+  "user": "10001",
+  "healthcheck": true,
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUNBUFFERED": "1",
+    "PIP_NO_CACHE_DIR": "1",
+    "DB_PATH": "/data/app.db"
+  },
+  "expose": [
+    8000
+  ]
+}

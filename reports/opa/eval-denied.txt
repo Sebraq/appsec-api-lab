@@ -1,0 +1,8 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────┐
+│                              data.appsec.container.deny[_]                               │
+├──────────────────────────────────────────────────────────────────────────────────────────┤
+│ "C1: el contenedor corre como root; definir USER con un usuario sin privilegios"         │
+│ "C2: imagen base 'python' sin versión fija (tag vacío o latest)"                         │
+│ "C3: la variable APP_SECRET_KEY trae un valor fijo en la imagen; entregarla al ejecutar" │
+│ "C4: falta HEALTHCHECK"                                                                  │
+└──────────────────────────────────────────────────────────────────────────────────────────┘

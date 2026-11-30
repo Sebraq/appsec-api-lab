@@ -65,16 +65,27 @@ Qué reintroduce `demo_break.sh`, y qué puerta debería detenerlo (comprobado c
 
 Tras el `git revert`, las tres puertas pasan: 34 pruebas, 0 ERROR de Semgrep (1 aviso), 0 vulnerabilidades en 21 paquetes y 0 bloqueos de política.
 
-**Resultado de las ejecuciones en GitHub (completar con tus datos):**
+**Resultado de las ejecuciones en GitHub** (listado de `https://github.com/Sebraq/appsec-api-lab/actions`):
 
-| | Ejecución 1 (bloqueo) | Ejecución 2 (corrección) |
+| | Ejecución 1 (bloqueo) | Ejecución 2 (corrección) | Referencia en `main` |
+|---|---|---|---|
+| Workflow y número | `security-gates` #2 | `security-gates` #3 | `security-gates` #1 |
+| Rama | `demo/bloqueo` | `demo/bloqueo` | `main` |
+| Commit | `2c41a59`, "DEMO: reintroduce BOLA, SQLi y una dependencia sin fijar" | `8a2efbe`, revert del commit anterior | `4ceef90`, "Fase 5: pipeline CI/CD con puertas de bloqueo" |
+| SHA completo | `2c41a5957657af2ce0de61120df5ac6985db75ff` | `8a2efbe91664e76a297706de4720637ec0f9698a` | `4ceef9031c1b5ea5912d9cb9ae3ee49eb1104616` |
+| Resultado | **Falló** (49 s) | **Completada con éxito** (44 s) | **Completada con éxito** (53 s) |
+| Enlace | https://github.com/Sebraq/appsec-api-lab/actions/runs/46326245023 | https://github.com/Sebraq/appsec-api-lab/actions/runs/46326468512 | https://github.com/Sebraq/appsec-api-lab/actions/runs/46325881905 |
+
+Fechas que muestra GitHub: la ejecución 2 el 29 de noviembre de 2026 y la 3 el 30 de noviembre de 2026.
+
+**Detalle por job (completar con las capturas 2 y 7 de la guía):** cuáles de `tests`, `sast-sca` y `policy` quedaron en rojo en la ejecución 2, y que `release-gate` fue omitido. El listado solo confirma el resultado global de cada ejecución. Localmente el commit de demostración activó las tres puertas, así que deberían verse los tres jobs en rojo.
+
+| Job | Ejecución 1 (`2c41a59`) | Ejecución 2 (`8a2efbe`) |
 |---|---|---|
-| Commit (SHA corto y mensaje) | PENDIENTE | PENDIENTE |
-| Enlace al run | PENDIENTE | PENDIENTE |
-| `tests` | PENDIENTE | PENDIENTE |
-| `sast-sca` | PENDIENTE | PENDIENTE |
-| `policy` | PENDIENTE | PENDIENTE |
-| `release-gate` | PENDIENTE | PENDIENTE |
+| `tests` | PENDIENTE (captura) | PENDIENTE (captura) |
+| `sast-sca` | PENDIENTE (captura) | PENDIENTE (captura) |
+| `policy` | PENDIENTE (captura) | PENDIENTE (captura) |
+| `release-gate` | PENDIENTE (captura) | PENDIENTE (captura) |
 
 ## 4. Guía de capturas
 

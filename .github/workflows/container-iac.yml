@@ -1,0 +1,117 @@
+name: container-iac-gates
+
+# Puertas de la Fase 6. BLOQUEAN: Checkov (IaC y Dockerfile), política OPA y Trivy con hallazgos CRITICAL
+# que ya tienen corrección. AVISAN: hallazgos HIGH de Trivy y los avisos "warn" de OPA.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  iac:
+    name: "BLOQUEO 4 - Checkov (Terraform y Dockerfile)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Instalar Checkov con verificación de hashes
+        run: pip install --require-hashes -r requirements-iac.lock
+      - name: Terraform corregido (cualquier falla bloquea)
+        run: checkov -d infra/secure --framework terraform --compact
+      - name: Dockerfile (cualquier falla bloquea)
+        run: checkov -f Dockerfile --framework dockerfile --compact
+      - name: Contraste, la configuración insegura de laboratorio DEBE seguir fallando
+        run: |
+          mkdir -p reports/ci
+          if checkov -d infra/insecure --framework terraform --compact --quiet > reports/ci/checkov-insecure.txt; then
+            echo "::error::Checkov ya no detecta la configuración insegura de laboratorio; el escaneo no es confiable"
+            exit 1
+          fi
+          grep "Passed checks" reports/ci/checkov-insecure.txt
+      - name: Informes JSON
+        run: |
+          checkov -d infra/secure --framework terraform --compact --quiet -o json > reports/ci/checkov-secure.json || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: checkov-results
+          path: reports/ci/
+
+  opa:
+    name: "BLOQUEO 5 - Política OPA del contenedor"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Instalar OPA con SHA-256 fijado
+        run: scripts/install_tools.sh opa "$HOME/.local/bin"
+      - name: Pruebas unitarias de la política
+        run: opa test policy/opa -v
+      - name: Entrada permitida, no debe tener deny
+        run: opa eval --fail-defined -d policy/opa -i policy/inputs/allowed.json 'data.appsec.container.deny[_]' --format pretty
+      - name: Entrada denegada, DEBE tener deny (la política sigue funcionando)
+        run: |
+          if opa eval --fail-defined -d policy/opa -i policy/inputs/denied.json 'data.appsec.container.deny[_]' --format pretty; then
+            echo "::error::La política OPA no rechazó la configuración insegura de laboratorio"
+            exit 1
+          fi
+      - name: Dockerfile real contra la política (deny bloquea)
+        run: |
+          mkdir -p reports/ci
+          python3 scripts/dockerfile_to_json.py Dockerfile > reports/ci/dockerfile.json
+          opa eval --fail-defined -d policy/opa -i reports/ci/dockerfile.json 'data.appsec.container.deny[_]' --format pretty
+      - name: Avisos de la política (no bloquean)
+        run: |
+          opa eval -d policy/opa -i reports/ci/dockerfile.json 'data.appsec.container.warn' --format json > reports/ci/opa-warn.json
+          python3 scripts/ci_gates.py opa-warn reports/ci/opa-warn.json
+
+  container:
+    name: "BLOQUEO 6 - Imagen con Trivy"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir la imagen
+        run: docker build -t appsec-api-lab:ci .
+      - name: Prueba de humo, la imagen arranca y no corre como root
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 -e APP_SECRET_KEY="$(openssl rand -hex 32)" appsec-api-lab:ci
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8000/health && break; sleep 1; done
+          test "$(docker exec api id -u)" = "10001"
+          docker rm -f api
+      - name: Instalar Trivy con SHA-256 fijado (sin trivy-action)
+        run: scripts/install_tools.sh trivy "$HOME/.local/bin"
+      - name: Escanear la imagen
+        run: |
+          mkdir -p reports/ci
+          "$HOME/.local/bin/trivy" image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format json -o reports/ci/trivy-image.json appsec-api-lab:ci
+          "$HOME/.local/bin/trivy" image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --format table -o reports/ci/trivy-image.txt appsec-api-lab:ci
+      - name: Puerta Trivy (CRITICAL con corrección bloquea, HIGH avisa)
+        run: python3 scripts/ci_gates.py trivy reports/ci/trivy-image.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: trivy-results
+          path: reports/ci/
+
+  release-gate-contenedores:
+    name: "Puerta de liberación (contenedores e IaC)"
+    needs: [iac, opa, container]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Todas las puertas de la Fase 6 aprobadas
+        run: echo "Checkov, OPA y Trivy pasaron."

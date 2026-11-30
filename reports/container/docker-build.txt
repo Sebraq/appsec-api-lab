@@ -1,0 +1,35 @@
+Sending build context to Docker daemon  274.7MB
+Step 1/11 : FROM python:3.12-slim-bookworm
+ ---> 44cf1793efa7
+Step 2/11 : ENV PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     PIP_NO_CACHE_DIR=1     DB_PATH=/data/app.db
+ ---> Using cache
+ ---> a91a2ad1dc88
+Step 3/11 : WORKDIR /srv
+ ---> Using cache
+ ---> 8bb70f2d5a75
+Step 4/11 : COPY secure/requirements.lock ./requirements.lock
+ ---> Using cache
+ ---> 568a3ff75341
+Step 5/11 : RUN pip install --require-hashes -r requirements.lock
+ ---> Using cache
+ ---> a8041c09522f
+Step 6/11 : COPY secure/app ./app
+ ---> Using cache
+ ---> 7e48f62a6580
+Step 7/11 : RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin appuser     && mkdir /data     && chown 10001:10001 /data
+ ---> Using cache
+ ---> 34d5a6005183
+Step 8/11 : USER 10001
+ ---> Using cache
+ ---> 63a181fed2dc
+Step 9/11 : EXPOSE 8000
+ ---> Using cache
+ ---> c4480cc17bce
+Step 10/11 : HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+ ---> Using cache
+ ---> 77f745e50b69
+Step 11/11 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+ ---> Using cache
+ ---> b0b57bc79211
+Successfully built b0b57bc79211
+Successfully tagged appsec-api-lab:local

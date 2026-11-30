@@ -1,4 +1,5 @@
 {
   "semgrep_max_error": 0,
-  "pip_audit_max_vulns": 0
+  "pip_audit_max_vulns": 0,
+  "trivy_max_critical": 0
 }

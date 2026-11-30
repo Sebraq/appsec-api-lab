@@ -1,0 +1,13 @@
+{
+  "base_image": "python",
+  "base_tag": "latest",
+  "base_digest": "",
+  "user": "",
+  "healthcheck": false,
+  "env": {
+    "APP_SECRET_KEY": "secret123"
+  },
+  "expose": [
+    8000
+  ]
+}

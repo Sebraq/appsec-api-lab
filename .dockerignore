@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+.env
+*.db
+__pycache__
+.pytest_cache
+vulnerable
+infra
+reports
+docs
+sbom
+semgrep
+scripts
+policy
+secure/tests

@@ -92,3 +92,11 @@ python3 scripts/policy_check.py      # política local
 git switch -c demo/bloqueo && ./scripts/demo_break.sh   # demostración del bloqueo (solo en rama de demo)
 ```
 Análisis y guía de capturas en `docs/fase5-cicd.md`.
+
+## Fase 6: contenedores, IaC y OPA
+```bash
+python3 -m venv .venv-iac && source .venv-iac/bin/activate && pip install --require-hashes -r requirements-iac.lock
+scripts/install_tools.sh opa && scripts/install_tools.sh trivy      # a ~/.local/bin, con SHA-256 verificado
+export PATH="$HOME/.local/bin:$PATH" && ./scripts/run_container_iac.sh
+```
+Análisis en `docs/fase6-contenedores-iac-opa.md`; workflow en `.github/workflows/container-iac.yml`.

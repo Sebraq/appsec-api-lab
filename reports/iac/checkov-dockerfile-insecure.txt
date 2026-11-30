@@ -1,0 +1,17 @@
+dockerfile scan results:
+
+Passed checks: 27, Failed checks: 3, Skipped checks: 0
+
+Check: CKV_DOCKER_7: "Ensure the base image uses a non latest version tag"
+	FAILED for resource: infra/insecure/Dockerfile.insecure.FROM
+	File: infra/insecure/Dockerfile.insecure:2-2
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-the-base-image-uses-a-non-latest-version-tag
+Check: CKV_DOCKER_3: "Ensure that a user for the container has been created"
+	FAILED for resource: infra/insecure/Dockerfile.insecure.
+	File: infra/insecure/Dockerfile.insecure:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-a-user-for-the-container-has-been-created
+Check: CKV_DOCKER_2: "Ensure that HEALTHCHECK instructions have been added to container images"
+	FAILED for resource: infra/insecure/Dockerfile.insecure.
+	File: infra/insecure/Dockerfile.insecure:1-8
+	Guide: https://docs.prismacloud.io/en/enterprise-edition/policy-reference/docker-policies/docker-policy-index/ensure-that-healthcheck-instructions-have-been-added-to-container-images
+

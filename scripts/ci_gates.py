@@ -52,8 +52,39 @@ def gate_pip_audit(path):
     return len(vulns) > limit
 
 
+def gate_trivy(path):
+    data = json.loads(pathlib.Path(path).read_text())
+    crit, high = [], []
+    for res in data.get("Results", []):
+        for v in res.get("Vulnerabilities") or []:
+            item = (v["VulnerabilityID"], v["PkgName"], v["InstalledVersion"], v.get("FixedVersion", ""))
+            if v["Severity"] == "CRITICAL":
+                crit.append(item)
+            elif v["Severity"] == "HIGH":
+                high.append(item)
+    for vid, pkg, ver, fix in crit:
+        emit("error", f"CRITICAL {vid} en {pkg} {ver} (corregida en {fix})", title="trivy")
+    for vid, pkg, ver, fix in high[:10]:
+        emit("warning", f"HIGH {vid} en {pkg} {ver} (corregida en {fix})", title="trivy")
+    if len(high) > 10:
+        emit("warning", f"{len(high) - 10} hallazgos HIGH más en el reporte", title="trivy")
+    limit = gates["trivy_max_critical"]
+    print(f"Trivy: {len(crit)} CRITICAL con corrección (umbral {limit}), {len(high)} HIGH con corrección (aviso)")
+    return len(crit) > limit
+
+
+def gate_opa_warn(path):
+    """Salida JSON de `opa eval` sobre data.appsec.container.warn. Solo avisa, nunca bloquea."""
+    data = json.loads(pathlib.Path(path).read_text())
+    msgs = data["result"][0]["expressions"][0]["value"] if data.get("result") else []
+    for m in msgs:
+        emit("warning", m, title="opa")
+    print(f"OPA: {len(msgs)} avisos")
+    return False
+
+
 kind, path = sys.argv[1], sys.argv[2]
-blocked = {"semgrep": gate_semgrep, "pip-audit": gate_pip_audit}[kind](path)
+blocked = {"semgrep": gate_semgrep, "pip-audit": gate_pip_audit, "trivy": gate_trivy, "opa-warn": gate_opa_warn}[kind](path)
 if os.environ.get("GITHUB_STEP_SUMMARY") and summary:
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
         f.write(f"### Puerta {kind}\n" + "\n".join(summary) + "\n")
