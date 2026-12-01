@@ -26,14 +26,26 @@ docker run --rm -p 127.0.0.1:8000:8000 -e APP_SECRET_KEY="$(openssl rand -hex 32
 
 Comando (`scripts/run_container_iac.sh` lo ejecuta): `trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed appsec-api-lab:local`. Salidas en `reports/container/`.
 
-**PENDIENTE: completar con tu ejecución real.** Interpretar, por cada hallazgo relevante:
+**Resultado de tu ejecución** (`reports/container/trivy-image.txt`, imagen `appsec-api-lab:local` sobre Debian 12.15): **0 CRITICAL y 6 HIGH**, todos con versión corregida disponible. Los 24 componentes de Python que Trivy revisó (las 21 dependencias, `pip` y otros metadatos) salieron con 0 vulnerabilidades, lo que coincide con pip-audit. Todos los hallazgos están en paquetes del sistema operativo:
 
-| Pregunta | Dónde mirar |
-|---|---|
-| ¿Es del sistema operativo (Debian) o de un paquete de Python? | Columna *Target* del reporte |
-| ¿Tiene versión corregida? (`--ignore-unfixed` oculta los que no) | Columna *Fixed Version* |
-| ¿Se puede explotar en esta API? | Si el paquete ni se usa en tiempo de ejecución (por ejemplo, una utilidad de Debian), el riesgo es bajo aunque la severidad sea alta |
-| Tratamiento | Reconstruir con la base actualizada, subir el paquete de Python, o aceptar el riesgo con fecha de revisión |
+| Paquete(s) | CVE | Instalado → corregido | Qué es | ¿Alcanzable en esta API? | Tratamiento |
+|---|---|---|---|---|---|
+| `libpam-modules`, `libpam-modules-bin`, `libpam-runtime`, `libpam0g` | CVE-2025-6020 | `1.5.2-6+deb12u2` → `deb12u3` | Recorrido de directorios en linux-pam, que afecta a `pam_namespace` | Muy poco probable: requiere un usuario local y una sesión PAM con ese módulo configurado. El contenedor no ofrece login y el proceso corre como UID 10001 | Actualizar paquetes |
+| `libzstd1` | CVE-2026-124851 | `1.5.4+dfsg2-5` → `deb12u1` | Divulgación de información por buffer sin inicializar (título según Trivy; no se revisó el detalle del CVE) | La API no comprime con zstd; la librería la usan herramientas del sistema como `apt` | Actualizar paquete |
+| `zlib1g` | CVE-2026-85091 | `1:1.2.13.dfsg-1` → `deb12u1` | Desbordamiento de memoria en la API de archivos `gz*` (`gzwrite`/`gzprintf`) tras un fallo de escritura | La API no escribe archivos gzip con esas funciones ni procesa archivos subidos por clientes | Actualizar paquete |
+
+Son 3 CVE distintos repartidos en 6 paquetes. La severidad es alta, pero la explotabilidad en este servicio es baja; aun así no se aceptan: tienen corrección y arreglarlos cuesta una línea.
+
+**Tratamiento aplicado:** el `Dockerfile` ahora ejecuta `apt-get update && apt-get upgrade -y` antes de instalar las dependencias, para recibir los parches publicados al construir. La contrapartida es que dos construcciones en días distintos pueden dar imágenes con paquetes distintos; se compensa reconstruyendo con regularidad y, como mejora pendiente, fijando la base por digest (el aviso W1 de OPA lo recuerda).
+
+**PENDIENTE: reconstruir y repetir el escaneo** para confirmar que los 6 HIGH desaparecen:
+
+```bash
+docker build --no-cache -t appsec-api-lab:local .
+trivy image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed appsec-api-lab:local
+```
+
+Si alguno persiste porque Debian aún no publica el parche en bookworm, se documenta como riesgo aceptado con fecha de revisión.
 
 **Cómo se instaló Trivy y por qué.** En marzo de 2026 se comprometieron las etiquetas de `aquasecurity/trivy-action` (76 de 77) y `aquasecurity/setup-trivy` (todas), y se publicó un binario malicioso (v0.69.4) y dos imágenes de Docker Hub (v0.69.5 y v0.69.6). Quien usaba esas acciones por etiqueta, sin fijar un SHA, ejecutó código que robaba credenciales del runner. Por eso este repositorio **no usa esas acciones**: `scripts/install_tools.sh` descarga el binario oficial de la versión 0.76.2 y verifica un SHA-256 escrito en el propio script antes de instalarlo. Es el mismo principio del control C1 de la Fase 2.
 
@@ -129,7 +141,7 @@ El job `opa` también comprueba lo contrario: la entrada insegura de laboratorio
 | # | Qué capturar | Respalda |
 |---|---|---|
 | 1 | `Dockerfile` en el repo y la salida de `docker build` | 3.6a |
-| 2 | Tabla de Trivy (`reports/container/trivy-image.txt`) y su interpretación | 3.6a |
+| 2 | Tabla de Trivy antes del parche (`reports/container/trivy-image.txt`) y, después de reconstruir, la tabla limpia | 3.6a |
 | 3 | Checkov sobre `infra/insecure` con los fallos CKV_AWS_53/54/55/56 y CKV_AWS_24 | 3.6b |
 | 4 | Checkov sobre `infra/secure`: 0 fallos y 4 omitidos | 3.6b |
 | 5 | `opa test policy/opa -v` con 8 de 8 | 3.6c |

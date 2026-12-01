@@ -4,7 +4,7 @@
         "failed_checks": [
             {
                 "check_id": "CKV_AWS_53",
-                "bc_check_id": "BC_AWS_S3_19",
+                "bc_check_id": null,
                 "check_name": "Ensure S3 bucket has block public ACLS enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -14,7 +14,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     22,
@@ -30,19 +30,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-19",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_54",
-                "bc_check_id": "BC_AWS_S3_20",
+                "bc_check_id": null,
                 "check_name": "Ensure S3 bucket has block public policy enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -52,7 +52,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     22,
@@ -68,19 +68,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-20",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_56",
-                "bc_check_id": "BC_AWS_S3_22",
+                "bc_check_id": null,
                 "check_name": "Ensure S3 bucket has 'restrict_public_buckets' enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -90,7 +90,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     22,
@@ -106,19 +106,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-22",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_55",
-                "bc_check_id": "BC_AWS_S3_21",
+                "bc_check_id": null,
                 "check_name": "Ensure S3 bucket has ignore public ACLs enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -128,7 +128,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     22,
@@ -144,19 +144,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/bc-aws-s3-21",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_24",
-                "bc_check_id": "BC_AWS_NETWORKING_1",
+                "bc_check_id": null,
                 "check_name": "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22",
                 "check_result": {
                     "result": "FAILED",
@@ -169,7 +169,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     31,
@@ -185,19 +185,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/networking-1-port-security",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_18",
-                "bc_check_id": "BC_AWS_S3_13",
+                "bc_check_id": null,
                 "check_name": "Ensure the S3 bucket has access logging enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -221,7 +221,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     17,
@@ -237,19 +237,122 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-13-enable-logging",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_62",
+                "bc_check_id": null,
+                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "notes_backup": {
+                                "__end_line__": 19,
+                                "__start_line__": 17,
+                                "bucket": [
+                                    "appsec-lab-notes-backup"
+                                ],
+                                "__address__": "aws_s3_bucket.notes_backup",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
+                "repo_file_path": "/infra/insecure/main.tf",
+                "file_line_range": [
+                    17,
+                    19
+                ],
+                "resource": "aws_s3_bucket.notes_backup",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
+            },
+            {
+                "check_id": "CKV2_AWS_61",
+                "bc_check_id": null,
+                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
+                "check_result": {
+                    "result": "FAILED",
+                    "entity": {
+                        "aws_s3_bucket": {
+                            "notes_backup": {
+                                "__end_line__": 19,
+                                "__start_line__": 17,
+                                "bucket": [
+                                    "appsec-lab-notes-backup"
+                                ],
+                                "__address__": "aws_s3_bucket.notes_backup",
+                                "__provider_address__": "aws.default"
+                            }
+                        }
+                    },
+                    "evaluated_keys": [
+                        "lifecycle_rule",
+                        "resource_type"
+                    ]
+                },
+                "code_block": null,
+                "file_path": "/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
+                "repo_file_path": "/infra/insecure/main.tf",
+                "file_line_range": [
+                    17,
+                    19
+                ],
+                "resource": "aws_s3_bucket.notes_backup",
+                "evaluations": null,
+                "check_class": "checkov.common.graph.checks_infra.base_check",
+                "fixed_definition": null,
+                "entity_tags": null,
+                "caller_file_path": null,
+                "caller_file_line_range": null,
+                "resource_address": null,
+                "severity": null,
+                "bc_category": null,
+                "benchmarks": {},
+                "description": null,
+                "short_description": null,
+                "vulnerability_details": null,
+                "connected_node": null,
+                "guideline": null,
+                "details": [],
+                "check_len": null,
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV2_AWS_5",
-                "bc_check_id": "BC_AWS_NETWORKING_51",
+                "bc_check_id": null,
                 "check_name": "Ensure that Security Groups are attached to another resource",
                 "check_result": {
                     "result": "FAILED",
@@ -291,13 +394,13 @@
                         }
                     },
                     "evaluated_keys": [
-                        "resource_type",
-                        "networking"
+                        "networking",
+                        "resource_type"
                     ]
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     31,
@@ -313,20 +416,20 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/ensure-that-security-groups-are-attached-to-ec2-instances-or-elastic-network-interfaces-enis",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
-                "check_id": "CKV2_AWS_62",
-                "bc_check_id": "BC_AWS_LOGGING_36",
-                "check_name": "Ensure S3 buckets should have event notifications enabled",
+                "check_id": "CKV_AWS_144",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
                 "check_result": {
                     "result": "FAILED",
                     "entity": {
@@ -343,12 +446,14 @@
                         }
                     },
                     "evaluated_keys": [
+                        "replication_configuration/rules/*/status",
+                        "rule/*/status",
                         "resource_type"
                     ]
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     17,
@@ -364,20 +469,20 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-62",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
-                "check_id": "CKV_AWS_145",
-                "bc_check_id": "BC_AWS_GENERAL_56",
-                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
+                "check_id": "CKV2_AWS_6",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 bucket has a Public Access block",
                 "check_result": {
                     "result": "FAILED",
                     "entity": {
@@ -394,14 +499,14 @@
                         }
                     },
                     "evaluated_keys": [
-                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
-                        "resource_type",
-                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
+                        "block_public_policy",
+                        "block_public_acls",
+                        "resource_type"
                     ]
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     17,
@@ -417,71 +522,19 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-buckets-are-encrypted-with-kms-by-default",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
-            },
-            {
-                "check_id": "CKV2_AWS_61",
-                "bc_check_id": "BC_AWS_LOGGING_35",
-                "check_name": "Ensure that an S3 bucket has a lifecycle configuration",
-                "check_result": {
-                    "result": "FAILED",
-                    "entity": {
-                        "aws_s3_bucket": {
-                            "notes_backup": {
-                                "__end_line__": 19,
-                                "__start_line__": 17,
-                                "bucket": [
-                                    "appsec-lab-notes-backup"
-                                ],
-                                "__address__": "aws_s3_bucket.notes_backup",
-                                "__provider_address__": "aws.default"
-                            }
-                        }
-                    },
-                    "evaluated_keys": [
-                        "resource_type",
-                        "lifecycle_rule"
-                    ]
-                },
-                "code_block": null,
-                "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
-                "repo_file_path": "/infra/insecure/main.tf",
-                "file_line_range": [
-                    17,
-                    19
-                ],
-                "resource": "aws_s3_bucket.notes_backup",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-logging-policies/bc-aws-2-61",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
                 "check_id": "CKV_AWS_21",
-                "bc_check_id": "BC_AWS_S3_16",
+                "bc_check_id": null,
                 "check_name": "Ensure all data stored in the S3 bucket have versioning enabled",
                 "check_result": {
                     "result": "FAILED",
@@ -506,7 +559,7 @@
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     17,
@@ -522,20 +575,20 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/s3-policies/s3-16-enable-versioning",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             },
             {
-                "check_id": "CKV2_AWS_6",
-                "bc_check_id": "BC_AWS_NETWORKING_52",
-                "check_name": "Ensure that S3 bucket has a Public Access block",
+                "check_id": "CKV_AWS_145",
+                "bc_check_id": null,
+                "check_name": "Ensure that S3 buckets are encrypted with KMS by default",
                 "check_result": {
                     "result": "FAILED",
                     "entity": {
@@ -552,14 +605,14 @@
                         }
                     },
                     "evaluated_keys": [
+                        "rule/apply_server_side_encryption_by_default/sse_algorithm",
                         "resource_type",
-                        "block_public_acls",
-                        "block_public_policy"
+                        "server_side_encryption_configuration/rule/apply_server_side_encryption_by_default/sse_algorithm"
                     ]
                 },
                 "code_block": null,
                 "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
+                "file_abs_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf",
                 "repo_file_path": "/infra/insecure/main.tf",
                 "file_line_range": [
                     17,
@@ -575,68 +628,15 @@
                 "resource_address": null,
                 "severity": null,
                 "bc_category": null,
-                "benchmarks": null,
+                "benchmarks": {},
                 "description": null,
                 "short_description": null,
                 "vulnerability_details": null,
                 "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-networking-policies/s3-bucket-should-have-public-access-blocks-defaults-to-false-if-the-public-access-block-is-not-attached",
+                "guideline": null,
                 "details": [],
                 "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
-            },
-            {
-                "check_id": "CKV_AWS_144",
-                "bc_check_id": "BC_AWS_GENERAL_72",
-                "check_name": "Ensure that S3 bucket has cross-region replication enabled",
-                "check_result": {
-                    "result": "FAILED",
-                    "entity": {
-                        "aws_s3_bucket": {
-                            "notes_backup": {
-                                "__end_line__": 19,
-                                "__start_line__": 17,
-                                "bucket": [
-                                    "appsec-lab-notes-backup"
-                                ],
-                                "__address__": "aws_s3_bucket.notes_backup",
-                                "__provider_address__": "aws.default"
-                            }
-                        }
-                    },
-                    "evaluated_keys": [
-                        "resource_type",
-                        "replication_configuration/rules/*/status",
-                        "rule/*/status"
-                    ]
-                },
-                "code_block": null,
-                "file_path": "/main.tf",
-                "file_abs_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf",
-                "repo_file_path": "/infra/insecure/main.tf",
-                "file_line_range": [
-                    17,
-                    19
-                ],
-                "resource": "aws_s3_bucket.notes_backup",
-                "evaluations": null,
-                "check_class": "checkov.common.graph.checks_infra.base_check",
-                "fixed_definition": null,
-                "entity_tags": null,
-                "caller_file_path": null,
-                "caller_file_line_range": null,
-                "resource_address": null,
-                "severity": null,
-                "bc_category": null,
-                "benchmarks": null,
-                "description": null,
-                "short_description": null,
-                "vulnerability_details": null,
-                "connected_node": null,
-                "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/aws-policies/aws-general-policies/ensure-that-s3-bucket-has-cross-region-replication-enabled",
-                "details": [],
-                "check_len": null,
-                "definition_context_file_path": "/home/seb/Downloads/appsec-api-lab/infra/insecure/main.tf"
+                "definition_context_file_path": "/home/claude/appsec-api-lab/infra/insecure/main.tf"
             }
         ]
     },

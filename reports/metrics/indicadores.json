@@ -1,0 +1,73 @@
+{
+  "tests_secure_passed": 34,
+  "tests_secure_failed": 0,
+  "regression_on_vulnerable_failed": 8,
+  "regression_on_vulnerable_passed": 3,
+  "controls_tests": {
+    "R1 propiedad del recurso (BOLA)": 5,
+    "R2 rol admin (acceso por función)": 3,
+    "R3 consulta SQL parametrizada": 8,
+    "R4 validación de tokens": 5,
+    "R5 validación de entradas": 8
+  },
+  "controls_covered": "5/5",
+  "before_vulnerable": 4,
+  "before_corregido": 0,
+  "before_funciona": 2,
+  "before_roto": 0,
+  "after_vulnerable": 0,
+  "after_corregido": 4,
+  "after_funciona": 2,
+  "after_roto": 0,
+  "semgrep_vulnerable": {
+    "ERROR": 3,
+    "WARNING": 1,
+    "total": 4
+  },
+  "semgrep_secure": {
+    "ERROR": 0,
+    "WARNING": 1,
+    "total": 1
+  },
+  "pip_audit": {
+    "paquetes": 21,
+    "vulnerabilidades": 0
+  },
+  "sbom_components": 22,
+  "checkov_insecure": {
+    "passed": 10,
+    "failed": 13,
+    "skipped": 0
+  },
+  "checkov_secure": {
+    "passed": 24,
+    "failed": 0,
+    "skipped": 4
+  },
+  "opa_tests": "8/8",
+  "opa_denied_messages": 4,
+  "trivy": {
+    "CRITICAL": 0,
+    "HIGH": 6
+  },
+  "zap": {
+    "zap-api-passive-console-antes.txt": {
+      "urls": 11,
+      "fail": 0,
+      "warn": 2,
+      "pass": 117
+    },
+    "zap-api-passive-console.txt": {
+      "urls": 11,
+      "fail": 0,
+      "warn": 0,
+      "pass": 119
+    },
+    "zap-baseline-console.txt": {
+      "urls": 3,
+      "fail": 0,
+      "warn": 1,
+      "pass": 67
+    }
+  }
+}

@@ -1,18 +1,18 @@
-policy/opa/container_test.rego:12:
-data.appsec.container_test.test_allowed_config_has_no_deny: PASS (814.456µs)
-policy/opa/container_test.rego:39:
-data.appsec.container_test.test_missing_healthcheck_is_denied: PASS (855.936µs)
 policy/opa/container_test.rego:44:
-data.appsec.container_test.test_missing_digest_only_warns: PASS (260.261µs)
+data.appsec.container_test.test_missing_digest_only_warns: PASS (471.772µs)
+policy/opa/container_test.rego:12:
+data.appsec.container_test.test_allowed_config_has_no_deny: PASS (276.169µs)
 policy/opa/container_test.rego:16:
-data.appsec.container_test.test_root_user_is_denied: PASS (336.363µs)
-policy/opa/container_test.rego:30:
-data.appsec.container_test.test_hardcoded_secret_is_denied: PASS (324.023µs)
+data.appsec.container_test.test_root_user_is_denied: PASS (201.403µs)
 policy/opa/container_test.rego:21:
-data.appsec.container_test.test_missing_user_is_denied: PASS (317.792µs)
-policy/opa/container_test.rego:35:
-data.appsec.container_test.test_empty_secret_value_is_allowed: PASS (583.994µs)
+data.appsec.container_test.test_missing_user_is_denied: PASS (175.54µs)
 policy/opa/container_test.rego:25:
-data.appsec.container_test.test_latest_tag_is_denied: PASS (319.322µs)
+data.appsec.container_test.test_latest_tag_is_denied: PASS (172.524µs)
+policy/opa/container_test.rego:30:
+data.appsec.container_test.test_hardcoded_secret_is_denied: PASS (167.468µs)
+policy/opa/container_test.rego:35:
+data.appsec.container_test.test_empty_secret_value_is_allowed: PASS (242.871µs)
+policy/opa/container_test.rego:39:
+data.appsec.container_test.test_missing_healthcheck_is_denied: PASS (211.952µs)
 --------------------------------------------------------------------------------
 PASS: 8/8

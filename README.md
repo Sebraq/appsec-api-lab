@@ -100,3 +100,9 @@ scripts/install_tools.sh opa && scripts/install_tools.sh trivy      # a ~/.local
 export PATH="$HOME/.local/bin:$PATH" && ./scripts/run_container_iac.sh
 ```
 Análisis en `docs/fase6-contenedores-iac-opa.md`; workflow en `.github/workflows/container-iac.yml`.
+
+## Fase 7: indicadores y decisión
+```bash
+python3 scripts/collect_metrics.py   # reports/metrics/indicadores.md a partir de los reportes
+```
+Tablas y decisión de liberación en `docs/fase7-indicadores-y-decision.md`.

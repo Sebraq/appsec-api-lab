@@ -1,4 +1,4 @@
-2026-11-27 22:14:39,539 Number of Imported URLs: 11
+2026-12-01 15:21:33,854 Number of Imported URLs: 11
 Total of 11 URLs
 PASS: Directory Browsing [0]
 PASS: Vulnerable JS Library (Powered by Retire.js) [10003]
@@ -9,6 +9,7 @@ PASS: Re-examine Cache-control Directives [10015]
 PASS: Cross-Domain JavaScript Source File Inclusion [10017]
 PASS: Content-Type Header Missing [10019]
 PASS: Anti-clickjacking Header [10020]
+PASS: X-Content-Type-Options Header Missing [10021]
 PASS: Information Disclosure - Debug Error Messages [10023]
 PASS: Information Disclosure - Sensitive Information in URL [10024]
 PASS: Information Disclosure - Sensitive Information in HTTP Referrer Header [10025]
@@ -101,6 +102,7 @@ PASS: Remote File Inclusion [7]
 PASS: Insecure JSF ViewState [90001]
 PASS: Java Serialization Object [90002]
 PASS: Sub Resource Integrity Attribute Missing [90003]
+PASS: Insufficient Site Isolation Against Spectre Vulnerability [90004]
 PASS: Charset Mismatch [90011]
 PASS: XSLT Injection [90017]
 PASS: Server Side Code Injection [90019]
@@ -117,10 +119,4 @@ PASS: Cloud Metadata Potentially Exposed [90034]
 PASS: Server Side Template Injection [90035]
 PASS: Server Side Template Injection (Blind) [90036]
 PASS: Remote OS Command Injection (Time Based) [90037]
-WARN-NEW: X-Content-Type-Options Header Missing [10021] x 2 
-	http://127.0.0.1:8000/openapi.json (200 OK)
-	http://127.0.0.1:8000/health (200 OK)
-WARN-NEW: Cross-Origin-Resource-Policy Header Missing or Invalid [90004] x 2 
-	http://127.0.0.1:8000/openapi.json (200 OK)
-	http://127.0.0.1:8000/health (200 OK)
-FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 2	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 117
+FAIL-NEW: 0	FAIL-INPROG: 0	WARN-NEW: 0	WARN-INPROG: 0	INFO: 0	IGNORE: 0	PASS: 119

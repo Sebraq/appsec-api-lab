@@ -12,6 +12,12 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /srv
 
+# Parches de seguridad del sistema operativo publicados al momento de construir.
+# Trivy detectó 6 hallazgos HIGH en la base (libpam, libzstd1, zlib1g) que ya tienen corrección.
+RUN apt-get update \
+    && apt-get upgrade -y --no-install-recommends \
+    && rm -rf /var/lib/apt/lists/*
+
 # Solo las dependencias de ejecución, con verificación de hashes
 COPY secure/requirements.lock ./requirements.lock
 RUN pip install --require-hashes -r requirements.lock
